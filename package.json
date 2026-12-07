@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "desktop": "vite build && electron .",
     "dist:win": "vite build && electron-builder --win nsis",
-    "release:win": "vite build && electron-builder --win nsis --publish always"
+    "release:win": "node scripts/release.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
@@ -51,7 +51,7 @@
         "provider": "github",
         "owner": "bmdg0004",
         "repo": "aion2-helper",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ]
   }
