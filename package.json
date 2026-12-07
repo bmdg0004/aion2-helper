@@ -1,0 +1,58 @@
+{
+  "name": "aion2-helper",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop": "vite build && electron .",
+    "dist:win": "vite build && electron-builder --win nsis",
+    "release:win": "vite build && electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  },
+  "description": "아이온2 캐릭터 조회·장비 비교·보스 패턴 분석",
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.aion2helper.desktop",
+    "productName": "Aion2 Helper",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "아이온2 헬퍼",
+      "artifactName": "Aion2Helper-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "bmdg0004",
+        "repo": "aion2-helper",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

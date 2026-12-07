@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a4a"/>
+      <stop offset="1" stop-color="#0b0f1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#6aa8ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset="1" stop-color="#f0b847"/>
+    </linearGradient>
+    <linearGradient id="wing2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9ecff"/>
+      <stop offset="1" stop-color="#6aa8ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="none" stroke="#3a4f7d" stroke-width="6"/>
+  <circle cx="256" cy="230" r="210" fill="url(#glow)"/>
+  <!-- 왼쪽 날개 (금색 깃털 3장) -->
+  <g fill="url(#wing)">
+    <path d="M246 300 C200 250 130 220 70 150 C120 170 190 185 246 240 Z"/>
+    <path d="M246 330 C195 300 140 290 92 245 C140 255 200 262 246 285 Z" opacity="0.9"/>
+    <path d="M246 360 C205 345 165 345 125 320 C165 322 210 322 246 330 Z" opacity="0.8"/>
+  </g>
+  <!-- 오른쪽 날개 (푸른 깃털 3장) -->
+  <g fill="url(#wing2)">
+    <path d="M266 300 C312 250 382 220 442 150 C392 170 322 185 266 240 Z"/>
+    <path d="M266 330 C317 300 372 290 420 245 C372 255 312 262 266 285 Z" opacity="0.9"/>
+    <path d="M266 360 C307 345 347 345 387 320 C347 322 302 322 266 330 Z" opacity="0.8"/>
+  </g>
+  <!-- 가운데 빛 (패턴 표시 점) -->
+  <path d="M256 150 L276 228 L256 400 L236 228 Z" fill="#ffffff"/>
+  <circle cx="256" cy="228" r="20" fill="#ffffff"/>
+  <circle cx="256" cy="228" r="9" fill="#ff6b6b"/>
+</svg>
