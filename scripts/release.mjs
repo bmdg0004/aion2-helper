@@ -9,6 +9,8 @@ const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const tag = `v${version}`;
 const token = execSync('gh auth token').toString().trim();
 
+// 메인 프로세스 코드에 문법 오류가 있으면 설치판이 켜지지도 않으니 먼저 확인
+run('node --check electron/main.cjs && node --check electron/preload.cjs', { shell: true });
 run(`gh release create ${tag} --draft --target main --title "아이온2 헬퍼 ${tag}" --notes "설치: Aion2Helper-Setup-${version}.exe 를 받아 실행하세요. 이미 설치했다면 자동으로 업데이트돼요."`);
 run('npx vite build');
 run('npx electron-builder --win nsis --publish always', { env: { ...process.env, GH_TOKEN: token } });

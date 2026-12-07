@@ -169,8 +169,7 @@ function setupUpdater() {
   });
   autoUpdater.on('download-progress', (p) => send({ state: 'downloading', version: lastVersion, percent: p.percent }));
   autoUpdater.on('update-downloaded', (i) => send({ state: 'downloaded', version: i.version }));
-  autoUpdater.on('error', (e) => send({ state: 'error', message: String(e?.message || e).split('
-')[0].slice(0, 160) }));
+  autoUpdater.on('error', (e) => send({ state: 'error', message: String(e?.message || e).split(/\r?\n/)[0].slice(0, 160) }));
 
   function check() {
     return autoUpdater.checkForUpdates().catch(() => {}); // 오류는 'error' 이벤트로 알린다
